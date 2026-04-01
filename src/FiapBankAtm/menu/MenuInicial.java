@@ -64,8 +64,10 @@ public class MenuInicial {
 
         while (true) {
             try {
-                System.out.print("Digite o CPF do titular da conta: ");
-                cpfTitular = sc.nextLine();
+                System.out.print("Digite o CPF do titular da conta (digite V para voltar): ");
+                cpfTitular = sc.nextLine().trim();
+
+                if (cpfTitular.equalsIgnoreCase("v")) return;
 
                 banco.validarCpf(cpfTitular);
                 break;
@@ -76,8 +78,10 @@ public class MenuInicial {
 
         while (true) {
             try {
-                System.out.print("Digite o nome completo do titular da conta: ");
-                nomeTitular = sc.nextLine();
+                System.out.print("Digite o nome completo do titular da conta (digite V para voltar): ");
+                nomeTitular = sc.nextLine().trim();
+
+                if (nomeTitular.equalsIgnoreCase("v")) return;
 
                 banco.getValidador().validarNomeTitular(nomeTitular);
                 break;
@@ -88,8 +92,10 @@ public class MenuInicial {
 
         while (true) {
             try {
-                System.out.print("Digite uma senha forte para a conta: ");
-                senhaConta = sc.nextLine();
+                System.out.print("Digite uma senha forte para a conta (digite V para voltar): ");
+                senhaConta = sc.nextLine().trim();
+
+                if (senhaConta.equalsIgnoreCase("v")) return;
 
                 banco.getValidador().validarSenhaConta(senhaConta);
                 break;
@@ -109,8 +115,10 @@ public class MenuInicial {
 
         while (true) {
             try {
-                System.out.print("Digite o CPF do titular da conta: ");
-                cpfTitular = sc.nextLine();
+                System.out.print("Digite o CPF do titular da conta (digite V para voltar): ");
+                cpfTitular = sc.nextLine().trim();
+
+                if (cpfTitular.equalsIgnoreCase("v")) return;
 
                 conta = banco.procurarContaPorCpfDoTitular(cpfTitular);
                 if (conta.isPresent()) {
@@ -127,8 +135,10 @@ public class MenuInicial {
 
         while (tentativasAcessarConta > 0) {
             try {
-                System.out.print("Digite a senha da conta: ");
-                senhaConta = sc.nextLine();
+                System.out.print("Digite a senha da conta (digite V para voltar): ");
+                senhaConta = sc.nextLine().trim();
+
+                if (senhaConta.equalsIgnoreCase("v")) return;
 
                 boolean senhaCorreta = contaEncontrada.verificarSenhaCorreta(senhaConta);
                 if (senhaCorreta) {
