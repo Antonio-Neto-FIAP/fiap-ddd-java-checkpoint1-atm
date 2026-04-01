@@ -1,6 +1,6 @@
 package FiapBankAtm.menu;
 
-import FiapBankAtm.entity.BancoAtm;
+import FiapBankAtm.entity.Banco;
 import FiapBankAtm.entity.Conta;
 import FiapBankAtm.exceptions.CpfNaoEncontradoException;
 import FiapBankAtm.exceptions.OpcaoInvalidaException;
@@ -14,7 +14,7 @@ import java.util.Scanner;
 public class MenuInicial {
 
     private Scanner sc = new Scanner(System.in);
-    private BancoAtm banco = new BancoAtm();
+    private Banco banco = new Banco();
 
     private MenuPrincipal menuPrincipal;
 

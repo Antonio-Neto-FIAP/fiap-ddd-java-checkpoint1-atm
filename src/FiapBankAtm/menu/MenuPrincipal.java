@@ -62,14 +62,14 @@ public class MenuPrincipal {
 
     private void verSaldo() {
         System.out.println("==== FIAP BANK ATM - BEM VINDO " + conta.getPrimeiroNomeTitular() + " ====");
-        System.out.printf("O saldo atual de " + conta.getTitular() + " é de R$ %.2f%n", conta.getSaldo());
+        System.out.printf(Cor.AMARELO.getCodigo() + "O saldo atual de " + conta.getTitular() + " é de R$ %.2f%n" + Cor.RESET.getCodigo(), conta.getSaldo());
     }
 
     private void depositar() {
         System.out.println("==== FIAP BANK ATM - BEM VINDO " + conta.getPrimeiroNomeTitular() + " ====");
         System.out.print("Digite o valor que quer depositar: ");
         try {
-            Double valor = sc.nextDouble(); sc.nextLine();
+            double valor = sc.nextDouble(); sc.nextLine();
             conta.depositar(BigDecimal.valueOf(valor));
             System.out.println(Cor.VERDE.getCodigo() + "Valor depositado com sucesso!" + Cor.RESET.getCodigo());
         } catch (InputMismatchException ex) {
@@ -84,7 +84,7 @@ public class MenuPrincipal {
         System.out.println("==== FIAP BANK ATM - BEM VINDO " + conta.getPrimeiroNomeTitular() + " ====");
         System.out.print("Digite o valor que quer sacar: ");
         try {
-            Double valor = sc.nextDouble(); sc.nextLine();
+            double valor = sc.nextDouble(); sc.nextLine();
             conta.sacar(BigDecimal.valueOf(valor));
             System.out.println(Cor.VERDE.getCodigo() + "Valor sacado com sucesso!" + Cor.RESET.getCodigo());
         } catch (InputMismatchException ex) {
@@ -98,10 +98,10 @@ public class MenuPrincipal {
     private void historico() {
         System.out.println("==== FIAP BANK ATM - BEM VINDO " + conta.getPrimeiroNomeTitular() + " ====");
         if (conta.getHistorico().isEmpty()) {
-            System.out.println("Nenhuma transacao realizada.");
+            System.out.println(Cor.AMARELO.getCodigo() + "Nenhuma transacao realizada." + Cor.RESET.getCodigo());
         } else {
             System.out.println("Data\t\t\t\t\t\t | Tipo de transacao | Valor");
-            conta.getHistorico().forEach(t -> System.out.println(t));
+            conta.getHistorico().forEach(System.out::println);
         }
     }
 

@@ -26,14 +26,20 @@ public class Conta {
     public void sacar(BigDecimal valor) {
         if (valor.doubleValue() < 0) throw new ValorInvalidoException();
         if (valor.doubleValue() > saldo.doubleValue()) throw new SaldoInsuficienteException();
-        historico.add(new Transacao(TipoTransacao.SAQUE, valor));
+
         saldo = saldo.subtract(valor);
+        adicionarTransacaoAoHistorico(new Transacao(TipoTransacao.SAQUE, valor));
     }
 
     public void depositar(BigDecimal valor) {
         if (valor.doubleValue() < 0) throw new ValorInvalidoException();
-        historico.add(new Transacao(TipoTransacao.DEPOSITO, valor));
+
         saldo = saldo.add(valor);
+        adicionarTransacaoAoHistorico(new Transacao(TipoTransacao.DEPOSITO, valor));
+    }
+
+    public void adicionarTransacaoAoHistorico(Transacao transacao) {
+        historico.add(transacao);
     }
 
     public boolean verificarSenhaCorreta(String senha) {

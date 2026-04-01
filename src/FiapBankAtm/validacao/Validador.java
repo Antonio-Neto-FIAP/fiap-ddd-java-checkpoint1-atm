@@ -1,7 +1,6 @@
 package FiapBankAtm.validacao;
 
 import FiapBankAtm.exceptions.CpfInvalidoException;
-import FiapBankAtm.exceptions.CpfJaCadastradoException;
 import FiapBankAtm.exceptions.NomeInvalidoException;
 import FiapBankAtm.exceptions.SenhaInvalidaException;
 
